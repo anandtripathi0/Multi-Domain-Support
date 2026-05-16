@@ -489,12 +489,14 @@ def health_check():
 
 
 if __name__ == '__main__':
+    # Get port from environment variable (for deployment platforms)
+    port = int(os.environ.get('PORT', 5000))
+    # Get debug mode from environment (False in production)
+    debug = os.environ.get('DEBUG', 'False').lower() == 'true'
+    
     print("=" * 60)
     print("Multi-Domain Support Triage System Starting...")
-    print("Server running on: http://localhost:5000")
-    print("Open your browser and go to: http://localhost:5000")
-    print("API endpoints available at: http://localhost:5000/api/*")
+    print(f"Server running on port: {port}")
     print("=" * 60)
-    app.run(debug=True, host='0.0.0.0', port=5000)
-
-# Made with Bob
+    
+    app.run(debug=debug, host='0.0.0.0', port=port)
