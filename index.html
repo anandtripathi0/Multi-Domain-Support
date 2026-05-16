@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Domain Support Triage System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Multi-Domain Support Triage Challenge</h1>
+            <p class="subtitle">Intelligent ticket routing and prioritization system</p>
+        </header>
+
+        <main>
+            <!-- Ticket Submission Form -->
+            <section class="card ticket-form">
+                <h2>Submit Support Ticket</h2>
+                <form id="triageForm">
+                    <div class="form-group">
+                        <label for="ticketTitle">Ticket Title *</label>
+                        <input type="text" id="ticketTitle" required placeholder="Brief description of the issue">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ticketDescription">Description *</label>
+                        <textarea id="ticketDescription" rows="4" required placeholder="Detailed description of the problem"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="domain">Domain *</label>
+                            <select id="domain" required>
+                                <option value="">Select Domain</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="billing">Billing & Payments</option>
+                                <option value="sales">Sales Inquiry</option>
+                                <option value="product">Product Feature</option>
+                                <option value="security">Security Issue</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority *</label>
+                            <select id="priority" required>
+                                <option value="">Select Priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">Customer Email *</label>
+                        <input type="email" id="customerEmail" required placeholder="customer@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tags">Tags (comma-separated)</label>
+                        <input type="text" id="tags" placeholder="bug, urgent, payment-failed">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                </form>
+            </section>
+
+            <!-- Triage Results -->
+            <section class="card triage-results" id="triageResults" style="display: none;">
+                <h2>Triage Analysis</h2>
+                <div id="triageOutput"></div>
+            </section>
+
+            <!-- Active Tickets Dashboard -->
+            <section class="card dashboard">
+                <h2>Active Tickets Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card critical">
+                        <div class="stat-number" id="criticalCount">0</div>
+                        <div class="stat-label">Critical</div>
+                    </div>
+                    <div class="stat-card high">
+                        <div class="stat-number" id="highCount">0</div>
+                        <div class="stat-label">High</div>
+                    </div>
+                    <div class="stat-card medium">
+                        <div class="stat-number" id="mediumCount">0</div>
+                        <div class="stat-label">Medium</div>
+                    </div>
+                    <div class="stat-card low">
+                        <div class="stat-number" id="lowCount">0</div>
+                        <div class="stat-label">Low</div>
+                    </div>
+                </div>
+
+                <div class="tickets-list" id="ticketsList">
+                    <p class="empty-state">No tickets submitted yet</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Multi-Domain Support Triage System v1.0</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
